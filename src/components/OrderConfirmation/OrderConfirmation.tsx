@@ -1,13 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { orderTotal } from '../../cart';
+import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../format';
-import type { CartLine } from '../../types';
 import ConfirmedLine from '../ConfirmedLine/ConfirmedLine';
 import './OrderConfirmation.css';
 
 interface OrderConfirmationProps {
   open: boolean;
-  cart: CartLine[];
   onClose: () => void;
   onStartNew: () => void;
 }
@@ -16,7 +15,8 @@ interface OrderConfirmationProps {
  * Native <dialog> opened with showModal(): the browser traps focus, makes the
  * page behind inert, closes on Esc and returns focus to Confirm Order.
  */
-function OrderConfirmation({ open, cart, onClose, onStartNew }: OrderConfirmationProps) {
+function OrderConfirmation({ open, onClose, onStartNew }: OrderConfirmationProps) {
+  const { cart } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 

@@ -1,19 +1,15 @@
 import { useEffect, useRef } from 'react';
+import { quantityOf } from '../../cart';
+import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../format';
 import type { Product } from '../../types';
 import { DecrementIcon, IncrementIcon } from '../icons/icons';
 import './ProductCard.css';
 
-interface ProductCardProps {
-  product: Product;
-  quantity: number;
-  onAdd: (product: Product) => void;
-  onIncrement: (name: string) => void;
-  onDecrement: (name: string) => void;
-}
-
-function ProductCard({ product, quantity, onAdd, onIncrement, onDecrement }: ProductCardProps) {
+function ProductCard({ product }: { product: Product }) {
   const { name, category, price, image } = product;
+  const { cart, add, increment, decrement } = useCart();
+  const quantity = quantityOf(cart, name);
   const inCart = quantity > 0;
 
   // "Add to Cart" and the stepper swap places, so the button the user just
@@ -30,12 +26,12 @@ function ProductCard({ product, quantity, onAdd, onIncrement, onDecrement }: Pro
 
   function handleAdd() {
     focusAfterSwap.current = 'stepper';
-    onAdd(product);
+    add(product);
   }
 
   function handleDecrement() {
     if (quantity === 1) focusAfterSwap.current = 'add';
-    onDecrement(name);
+    decrement(name);
   }
 
   return (
@@ -63,7 +59,7 @@ function ProductCard({ product, quantity, onAdd, onIncrement, onDecrement }: Pro
               type="button"
               className="stepper__button"
               aria-label={`Increase quantity of ${name}`}
-              onClick={() => onIncrement(name)}
+              onClick={() => increment(name)}
             >
               <IncrementIcon />
             </button>

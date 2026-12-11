@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import { CartProvider } from './context/CartContext';
 
 const cartHeading = () => screen.getByRole('heading', { level: 2, name: /your cart/i });
 const cart = () => cartHeading().closest('section')!;
@@ -10,14 +11,14 @@ const addButton = (name: string) =>
 
 describe('App (keyboard flows)', () => {
   it('starts with an empty cart', () => {
-    render(<App />);
+    render(<App />, { wrapper: CartProvider });
     expect(cartHeading()).toHaveTextContent('Your Cart (0)');
     expect(screen.getByText('Your added items will appear here')).toBeInTheDocument();
   });
 
   it('adds an item with the keyboard and moves focus to the stepper', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    render(<App />, { wrapper: CartProvider });
     addButton('Waffle with Berries').focus();
     await user.keyboard('{Enter}');
 
@@ -32,7 +33,7 @@ describe('App (keyboard flows)', () => {
 
   it('returns focus to Add to Cart when the quantity drops to 0', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    render(<App />, { wrapper: CartProvider });
     await user.click(addButton('Pistachio Baklava'));
     await user.click(
       screen.getByRole('button', { name: 'Decrease quantity of Pistachio Baklava' }),
@@ -44,7 +45,7 @@ describe('App (keyboard flows)', () => {
 
   it('removes a line and focuses the next remove button, then the heading', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    render(<App />, { wrapper: CartProvider });
     await user.click(addButton('Classic Tiramisu'));
     await user.click(addButton('Lemon Meringue Pie'));
 
@@ -60,7 +61,7 @@ describe('App (keyboard flows)', () => {
 
   it('confirms the order and starts a new one', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    render(<App />, { wrapper: CartProvider });
     await user.click(addButton('Red Velvet Cake'));
     await user.click(screen.getByRole('button', { name: 'Increase quantity of Red Velvet Cake' }));
     await user.click(screen.getByRole('button', { name: 'Confirm Order' }));

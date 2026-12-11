@@ -1,18 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { itemCount, orderTotal } from '../../cart';
+import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../format';
-import type { CartLine as Line } from '../../types';
 import CartLine from '../CartLine/CartLine';
 import EmptyCart from '../EmptyCart/EmptyCart';
 import './Cart.css';
 
-interface CartProps {
-  cart: Line[];
-  onRemove: (name: string) => void;
-  onConfirm: () => void;
-}
-
-function Cart({ cart, onRemove, onConfirm }: CartProps) {
+function Cart({ onConfirm }: { onConfirm: () => void }) {
+  const { cart, remove } = useCart();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const removeButtons = useRef(new Map<string, HTMLButtonElement>());
   // After a remove, the pressed button is gone: focus the next line's
@@ -31,7 +26,7 @@ function Cart({ cart, onRemove, onConfirm }: CartProps) {
     const index = cart.findIndex((line) => line.product.name === name);
     const neighbour = cart[index + 1] ?? cart[index - 1];
     focusAfterRemove.current = neighbour ? neighbour.product.name : 'heading';
-    onRemove(name);
+    remove(name);
   }
 
   return (
