@@ -32,6 +32,12 @@ function OrderConfirmation({ open, onClose, onStartNew }: OrderConfirmationProps
     }
   }, [open]);
 
+  // Close first, so the page is no longer inert when App moves focus to it
+  function handleStartNew() {
+    dialogRef.current?.close();
+    onStartNew();
+  }
+
   return (
     <dialog
       ref={dialogRef}
@@ -64,7 +70,7 @@ function OrderConfirmation({ open, onClose, onStartNew }: OrderConfirmationProps
         </p>
       </div>
 
-      <button type="button" className="primary-button" onClick={onStartNew}>
+      <button type="button" className="primary-button" onClick={handleStartNew}>
         Start New Order
       </button>
     </dialog>

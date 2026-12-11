@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Cart from './components/Cart/Cart';
 import OrderConfirmation from './components/OrderConfirmation/OrderConfirmation';
 import ProductList from './components/ProductList/ProductList';
@@ -9,23 +9,17 @@ import './App.css';
 function App() {
   // The cart lives in CartProvider (Context + useReducer); App only owns
   // page-level UI state: whether the confirmation dialog is open.
-  const { cart, clear, announcement } = useCart();
+  const { clear, announcement } = useCart();
   const [confirmed, setConfirmed] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  // Start New Order empties the cart, so Confirm Order (where the dialog would
-  // return focus) is gone: send focus to the page heading instead.
-  const focusHeading = useRef(false);
 
-  useEffect(() => {
-    if (!focusHeading.current) return;
-    focusHeading.current = false;
-    headingRef.current?.focus();
-  }, [cart]);
-
+  // Runs after OrderConfirmation has closed the dialog. Emptying the cart
+  // removes Confirm Order (where the dialog returns focus), so focus goes
+  // to the page heading, which is always there.
   function startNewOrder() {
-    focusHeading.current = true;
     setConfirmed(false);
     clear();
+    headingRef.current?.focus();
   }
 
   return (

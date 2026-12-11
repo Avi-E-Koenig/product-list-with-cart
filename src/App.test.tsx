@@ -70,9 +70,16 @@ describe('App (keyboard flows)', () => {
     expect(within(dialog).getByText('2x')).toBeInTheDocument();
     expect(within(dialog).getAllByText('$9.00')).toHaveLength(2); // line total and order total
 
+    // The page must not be inert any more when the heading takes focus
+    const heading = screen.getByRole('heading', { level: 1, name: 'Desserts' });
+    let dialogOpenOnFocus: boolean | undefined;
+    heading.addEventListener('focus', () => {
+      dialogOpenOnFocus = (dialog as HTMLDialogElement).open;
+    });
     await user.click(within(dialog).getByRole('button', { name: 'Start New Order' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(cartHeading()).toHaveTextContent('Your Cart (0)');
-    expect(screen.getByRole('heading', { level: 1, name: 'Desserts' })).toHaveFocus();
+    expect(heading).toHaveFocus();
+    expect(dialogOpenOnFocus).toBe(false);
   });
 });
