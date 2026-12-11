@@ -133,6 +133,8 @@ The integration tests were written before the refactor and passed unchanged afte
 
 **jsdom has `<dialog>` but no `showModal()`.** The test setup adds a minimal stand-in that toggles `open` and fires `close`, which is enough to test the dialog's contents and the focus hand-off.
 
+**Every card jumped as its photo loaded.** Lighthouse measured a layout shift of 0.73 on mobile even though each `<source>` and `<img>` has `width` and `height`. The `<picture>` was a flex item in a column with `align-items: center`, so it shrank to its content, which is 0px wide until the photo arrives. Stretching it (`align-self: stretch`) gives the image a width, and the size attributes then reserve the height: layout shift 0. A preload for the font removed the last small shift on the heading.
+
 **"Desserts" at 200% text is wider than a 320px screen.** At 80px a single word can't wrap, so the page scrolled sideways in the Firefox 32px-font sweep. Headings now allow `overflow-wrap: anywhere`, which only kicks in when the word doesn't fit.
 
 ### What I learned
@@ -155,6 +157,7 @@ function reducer(state: CartState, action: CartAction): CartState {
 - Pixel comparison with the Figma frames (filled cart): 3.0% of pixels differ at 1440px, 4.4% at 768px, 6.9% at 375px; empty state 2.3%; confirmation 1.8% (1440px) and 5.0% (375px). Most of the difference is text anti-aliasing and the data-driven prices.
 - axe-core (WCAG 2.2 A/AA): no violations at 375px and 1440px, with the cart empty, filled, and with the confirmation open.
 - A sweep in Chromium, Firefox and WebKit from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow.
+- Lighthouse on the live site: mobile 99 performance, 100 accessibility, best practices and SEO (LCP 1.9s, layout shift 0); desktop 100 in all four.
 - Keyboard only, in all three engines: add, increase, decrease to 0, remove, confirm, Esc, reopen, Start New Order, with a visible focus ring at every step.
 
 ### Continued development
