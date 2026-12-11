@@ -1,0 +1,55 @@
+.confirmed-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+  padding-block: var(--space-200);
+  border-bottom: 1px solid var(--color-rose-100);
+}
+
+.confirmed-line:first-child {
+  padding-top: 0;
+}
+
+.confirmed-line:last-child {
+  padding-bottom: var(--space-300);
+}
+
+.confirmed-line__thumb {
+  flex-shrink: 0;
+  border-radius: 0.25rem;
+}
+
+.confirmed-line__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-100);
+  min-width: 0;
+}
+
+/* Long names get an ellipsis, as in the mobile design */
+.confirmed-line__name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.confirmed-line__numbers {
+  display: flex;
+  gap: var(--space-100);
+}
+
+.confirmed-line__quantity {
+  min-width: 1.3125rem;
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.confirmed-line__unit {
+  color: var(--color-rose-500);
+}
+
+.confirmed-line__total {
+  font: var(--text-3);
+}

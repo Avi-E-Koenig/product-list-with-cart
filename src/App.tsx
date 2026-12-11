@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { addItem, decrement, increment, itemCount, quantityOf, removeItem } from './cart';
 import Cart from './components/Cart/Cart';
+import OrderConfirmation from './components/OrderConfirmation/OrderConfirmation';
 import ProductList from './components/ProductList/ProductList';
 import data from './data.json';
 import type { CartLine, Product } from './types';
@@ -10,7 +11,24 @@ function App() {
   // Step 1 of the path article: plain component state, passed down as props.
   const [cart, setCart] = useState<CartLine[]>([]);
   const [announcement, setAnnouncement] = useState('');
+  const [confirmed, setConfirmed] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // Start New Order empties the cart, so Confirm Order (where the dialog would
+  // return focus) is gone: send focus to the page heading instead.
+  const focusHeading = useRef(false);
+
+  useEffect(() => {
+    if (!focusHeading.current) return;
+    focusHeading.current = false;
+    headingRef.current?.focus();
+  }, [cart]);
+
+  function startNewOrder() {
+    focusHeading.current = true;
+    setConfirmed(false);
+    setCart([]);
+    setAnnouncement('New order started. Cart: 0 items.');
+  }
 
   /** Update the cart and tell screen reader users what changed. */
   function update(next: CartLine[], name: string) {
@@ -33,7 +51,13 @@ function App() {
       <Cart
         cart={cart}
         onRemove={(name) => update(removeItem(cart, name), name)}
-        onConfirm={() => {}}
+        onConfirm={() => setConfirmed(true)}
+      />
+      <OrderConfirmation
+        open={confirmed}
+        cart={cart}
+        onClose={() => setConfirmed(false)}
+        onStartNew={startNewOrder}
       />
       <p className="visually-hidden" role="status">
         {announcement}
