@@ -84,6 +84,23 @@ button {
   outline-offset: 3px;
 }
 
+/* Red pill button: Confirm Order and Start New Order */
+.primary-button {
+  width: 100%;
+  padding: var(--space-200);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font: var(--text-3);
+  transition: background-color 0.2s ease;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background-color: var(--color-red-dark);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

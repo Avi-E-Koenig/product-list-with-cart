@@ -1,0 +1,78 @@
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  padding-block: var(--space-200);
+  border-bottom: 1px solid var(--color-rose-100);
+}
+
+.cart-line:first-child {
+  padding-top: 0;
+}
+
+/* The design leaves more room above the order total than between lines */
+.cart-line:last-child {
+  padding-bottom: var(--space-300);
+}
+
+.cart-line__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.cart-line__name {
+  font-weight: 600;
+}
+
+.cart-line__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+.cart-line__quantity {
+  min-width: 1.3125rem;
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.cart-line__unit {
+  color: var(--color-rose-500);
+}
+
+.cart-line__total {
+  color: var(--color-rose-500);
+  font-weight: 600;
+}
+
+.cart-line__remove {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 1.25px solid var(--color-rose-400);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-rose-400);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* 44px hit area around the 20px circle */
+.cart-line__remove::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem;
+}
+
+.cart-line__remove:hover,
+.cart-line__remove:focus-visible {
+  border-color: var(--color-rose-900);
+  color: var(--color-rose-900);
+}
