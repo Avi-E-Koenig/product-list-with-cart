@@ -1,0 +1,16 @@
+.product-list__heading {
+  margin-bottom: var(--space-400);
+  font: var(--text-1);
+}
+
+.product-list__grid {
+  display: grid;
+  gap: var(--space-300);
+}
+
+@media (width >= 40em) {
+  .product-list__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-400) var(--space-300);
+  }
+}

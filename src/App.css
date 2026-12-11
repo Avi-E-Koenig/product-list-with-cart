@@ -1,0 +1,23 @@
+.shop {
+  display: grid;
+  gap: var(--space-400);
+  box-sizing: content-box;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: var(--space-300);
+}
+
+@media (width >= 40em) {
+  .shop {
+    padding: var(--space-500);
+  }
+}
+
+/* Desktop: cart beside the list (800 + 384 at 1440) */
+@media (width >= 64em) {
+  .shop {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    padding: var(--space-1100) var(--space-500);
+  }
+}
