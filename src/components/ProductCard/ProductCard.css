@@ -9,6 +9,13 @@
   align-items: center;
 }
 
+/* Stretch, not centre: a centred flex item shrinks to its content, which is
+   0px wide until the photo arrives (the page then jumps as each one loads) */
+.product-card__picture {
+  display: block;
+  align-self: stretch;
+}
+
 .product-card__image {
   width: 100%;
   height: auto;

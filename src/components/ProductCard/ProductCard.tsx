@@ -37,7 +37,7 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <article className={inCart ? 'product-card product-card--selected' : 'product-card'}>
       <div className="product-card__media">
-        <picture>
+        <picture className="product-card__picture">
           <source media="(min-width: 64em)" srcSet={image.desktop} width={502} height={480} />
           <source media="(min-width: 40em)" srcSet={image.tablet} width={427} height={424} />
           <img className="product-card__image" src={image.mobile} alt="" width={654} height={424} />
