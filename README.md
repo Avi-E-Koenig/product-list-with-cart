@@ -37,6 +37,7 @@ Users should be able to:
 - Reset their selections when they click "Start New Order"
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
+- Do all of the above with the keyboard alone, with focus kept in a sensible place when buttons swap or disappear (see [Keyboard and screen reader behaviour](#keyboard-and-screen-reader-behaviour))
 
 ### Screenshot
 
@@ -46,7 +47,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Product list with cart on Frontend Mentor](https://www.frontendmentor.io/solutions/product-list-with-cart-in-react-ts-props-then-context-usereducer-zIWayyP0LY)
 - Repository URL: [github.com/Avi-E-Koenig/product-list-with-cart](https://github.com/Avi-E-Koenig/product-list-with-cart)
 - Live Site URL: [avi-e-koenig.github.io/product-list-with-cart](https://avi-e-koenig.github.io/product-list-with-cart/)
 
@@ -60,7 +61,7 @@ Colours, type presets, spacing and radii come from the Figma file's variables. T
 - React Context + `useReducer` for the cart (no state library)
 - Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties
 - Native `<dialog>` for the order confirmation
-- Vitest and Testing Library (14 tests: cart logic, price formatting and the keyboard flows through the whole app)
+- Vitest and Testing Library (15 tests: cart logic, price formatting, the context and the keyboard flows through the whole app)
 - oxlint, Stylelint (standard config) and Prettier
 - Red Hat Text, self-hosted as one variable font
 - GitHub Actions to build and deploy to GitHub Pages
