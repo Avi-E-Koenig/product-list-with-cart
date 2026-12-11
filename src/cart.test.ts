@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   addItem,
+  cartReducer,
   decrement,
+  describeChange,
   increment,
   itemCount,
   orderTotal,
@@ -52,5 +54,31 @@ describe('cart', () => {
     cart = addItem(addItem(cart, pannaCotta), pannaCotta);
     expect(itemCount(cart)).toBe(7);
     expect(formatPrice(orderTotal(cart))).toBe('$46.50');
+  });
+});
+
+describe('cartReducer', () => {
+  it('routes each action to the matching update', () => {
+    let cart = cartReducer([], { type: 'add', product: waffle });
+    cart = cartReducer(cart, { type: 'increment', name: waffle.name });
+    expect(quantityOf(cart, waffle.name)).toBe(2);
+    cart = cartReducer(cart, { type: 'decrement', name: waffle.name });
+    expect(quantityOf(cart, waffle.name)).toBe(1);
+    cart = cartReducer(cartReducer(cart, { type: 'add', product: macaron }), {
+      type: 'remove',
+      name: waffle.name,
+    });
+    expect(cart.map((line) => line.product.name)).toEqual([macaron.name]);
+    expect(cartReducer(cart, { type: 'clear' })).toEqual([]);
+  });
+
+  it('describes the change for the status region', () => {
+    const cart = cartReducer([], { type: 'add', product: waffle });
+    expect(describeChange(cart, { type: 'add', product: waffle })).toBe(
+      'Waffle with Berries, quantity 1. Cart: 1 items.',
+    );
+    expect(describeChange([], { type: 'remove', name: waffle.name })).toBe(
+      'Waffle with Berries removed. Cart: 0 items.',
+    );
   });
 });
