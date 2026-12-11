@@ -1,0 +1,103 @@
+/* Design tokens (Figma variables) and page-wide base styles. */
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('../fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  /* Colours from the Figma file; every text pair passes WCAG AA as designed */
+  --color-red: #c73b0f;
+  --color-red-dark: #952c0b;
+  --color-green: #1ea575;
+  --color-white: #fff;
+  --color-rose-50: #fcf8f6;
+  --color-rose-100: #f5eeec;
+  --color-rose-300: #caafa7;
+  --color-rose-400: #ad8a85;
+  --color-rose-500: #87635a;
+  --color-rose-900: #260f08;
+
+  --space-50: 0.25rem;
+  --space-100: 0.5rem;
+  --space-150: 0.75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+  --space-1100: 5.5rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Text presets: size / line-height */
+  --text-1: 700 2.5rem / 1.2 'Red Hat Text', sans-serif;
+  --text-2: 700 1.5rem / 1.25 'Red Hat Text', sans-serif;
+  --text-3: 600 1rem / 1.3 'Red Hat Text', sans-serif;
+  --text-4: 400 0.875rem / 1.3 'Red Hat Text', sans-serif;
+
+  --focus-ring: 3px solid var(--color-rose-900);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-rose-50);
+  color: var(--color-rose-900);
+  font: var(--text-4);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
