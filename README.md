@@ -46,7 +46,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: added after submitting
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
 - Repository URL: [github.com/Avi-E-Koenig/product-list-with-cart](https://github.com/Avi-E-Koenig/product-list-with-cart)
 - Live Site URL: [avi-e-koenig.github.io/product-list-with-cart](https://avi-e-koenig.github.io/product-list-with-cart/)
 
