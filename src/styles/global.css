@@ -62,6 +62,12 @@ p {
   margin: 0;
 }
 
+/* 40px words like "Desserts" are wider than 320px at 200% text: let them break */
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+
 ul {
   margin: 0;
   padding: 0;
