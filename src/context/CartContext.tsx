@@ -40,18 +40,20 @@ function reducer(state: CartState, action: CartAction): CartState {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, { cart: [], announcement: '' });
 
-  // Action helpers are stable (dispatch never changes); only state updates the value.
-  const value = useMemo<CartContextValue>(
+  // The action helpers are created once: dispatch never changes, so neither do they.
+  const actions = useMemo(
     () => ({
-      ...state,
-      add: (product) => dispatch({ type: 'add', product }),
-      increment: (name) => dispatch({ type: 'increment', name }),
-      decrement: (name) => dispatch({ type: 'decrement', name }),
-      remove: (name) => dispatch({ type: 'remove', name }),
+      add: (product: Product) => dispatch({ type: 'add', product }),
+      increment: (name: string) => dispatch({ type: 'increment', name }),
+      decrement: (name: string) => dispatch({ type: 'decrement', name }),
+      remove: (name: string) => dispatch({ type: 'remove', name }),
       clear: () => dispatch({ type: 'clear' }),
     }),
-    [state],
+    [],
   );
+
+  // The context value is a new object only when the cart (or its announcement) changes.
+  const value = useMemo<CartContextValue>(() => ({ ...state, ...actions }), [state, actions]);
 
   return <CartContext value={value}>{children}</CartContext>;
 }
